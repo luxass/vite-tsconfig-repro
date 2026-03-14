@@ -92,6 +92,11 @@ Both imports should resolve to source files:
 
 ## Trace
 
+Committed trace files are included in `packages/app/`:
+
+- `builtin-trace.json`
+- `plugin-trace.json`
+
 To capture traces for both resolver modes:
 
 ```bash
