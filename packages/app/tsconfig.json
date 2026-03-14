@@ -1,0 +1,3 @@
+{
+  "extends": "@repro/tsconfig/base"
+}

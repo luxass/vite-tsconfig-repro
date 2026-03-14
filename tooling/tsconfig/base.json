@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": "../..",
+    "paths": {
+      "@repro/shared-ui": ["./packages/shared-ui/src/index.ts"],
+      "@repro/shared-ui/components": ["./packages/shared-ui/src/components/index.ts"]
+    }
+  }
+}

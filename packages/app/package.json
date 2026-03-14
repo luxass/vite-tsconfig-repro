@@ -1,0 +1,27 @@
+{
+  "name": "@repro/app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm dev:builtin",
+    "dev:builtin": "vite --config vite.config.builtin.ts",
+    "dev:builtin:trace": "RD_LOG='oxc_resolver' RD_LOG_OUTPUT=chrome-json vite --config vite.config.builtin.ts",
+    "dev:plugin": "vite --config vite.config.plugin.ts",
+    "dev:plugin:trace": "RD_LOG='oxc_resolver' RD_LOG_OUTPUT=chrome-json vite --config vite.config.plugin.ts",
+    "build": "pnpm build:builtin",
+    "build:builtin": "vite build --config vite.config.builtin.ts",
+    "build:builtin:trace": "RD_LOG='oxc_resolver' RD_LOG_OUTPUT=chrome-json vite build --config vite.config.builtin.ts",
+    "build:plugin": "vite build --config vite.config.plugin.ts",
+    "build:plugin:trace": "RD_LOG='oxc_resolver' RD_LOG_OUTPUT=chrome-json vite build --config vite.config.plugin.ts"
+  },
+  "dependencies": {
+    "@repro/shared-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@repro/tsconfig": "workspace:*",
+    "typescript": "5.9.3",
+    "vite": "8.0.0",
+    "vite-tsconfig-paths": "6.1.1"
+  }
+}
