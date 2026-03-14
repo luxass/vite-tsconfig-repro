@@ -6,6 +6,7 @@ This repo reproduces a Vite 8 builtin `resolve.tsconfigPaths` issue with a share
 
 - `tooling/tsconfig` is a workspace package published as `@repro/tsconfig`
 - `packages/app/tsconfig.json` extends `@repro/tsconfig/base`
+- `packages/app/tsconfig.json` also includes a commented direct-file-path `extends` line as a control case
 - `tooling/tsconfig/base.json` defines `baseUrl` and exact `paths` entries for:
   - `@repro/shared-ui`
   - `@repro/shared-ui/components`
@@ -23,6 +24,8 @@ With the builtin Vite 8 resolver in this repro, they resolve to:
 
 - `@repro/shared-ui` -> `dist/index.js`
 - `@repro/shared-ui/components` -> `components.json`
+
+If `packages/app/tsconfig.json` is changed to extend `../../tooling/tsconfig/base.json` directly instead of `@repro/tsconfig/base`, builtin `resolve.tsconfigPaths` resolves both imports to source correctly.
 
 The app renders both the expected and actual values:
 
@@ -74,6 +77,27 @@ cd packages/app
 pnpm dev:plugin
 ```
 
+### 3. Optional control case
+
+In `packages/app/tsconfig.json`, comment:
+
+```jsonc
+"extends": "@repro/tsconfig/base"
+```
+
+and uncomment:
+
+```jsonc
+// "extends": "../../tooling/tsconfig/base.json"
+```
+
+Then rerun:
+
+```bash
+cd packages/app
+pnpm dev:builtin
+```
+
 ## Expected result
 
 Both imports should resolve to source files:
@@ -89,6 +113,7 @@ Both imports should resolve to source files:
 - `pnpm dev:plugin` shows:
   - `actual.sharedUi` as `src/index.ts`
   - `actual.sharedUiComponents` as `src/components/index.ts`
+- `pnpm dev:builtin` also resolves to source correctly if the direct file path `extends` line is used
 
 ## Trace
 

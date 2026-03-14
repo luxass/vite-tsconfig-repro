@@ -1,3 +1,7 @@
 {
-  "extends": "@repro/tsconfig/base"
+  "extends": "@repro/tsconfig/base",
+
+  // Uncomment this and comment the line above to see builtin
+  // `resolve.tsconfigPaths` work when extending the file directly.
+  // "extends": "../../tooling/tsconfig/base.json"
 }
